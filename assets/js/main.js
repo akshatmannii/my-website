@@ -227,3 +227,32 @@
   document.addEventListener('scroll', navmenuScrollspy);
 
 })();
+
+async function downloadBro() {
+    const url = './assets/Brochure.pdf';
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('Failed to download PDF');
+        }
+
+        const blob = await response.blob();
+
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = 'Brochure.pdf';
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+        console.error(error);
+        alert('Unable to download the PDF.');
+    }
+}
