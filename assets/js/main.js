@@ -256,3 +256,32 @@ async function downloadBro() {
         alert('Unable to download the PDF.');
     }
 }
+
+async function downloadResume() {
+    const url = './assets/Akshat_Mani_Resume.pdf';
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('Failed to download PDF');
+        }
+
+        const blob = await response.blob();
+
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = 'Akshat_Mani_Resume.pdf';
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+        console.error(error);
+        alert('Unable to download the PDF.');
+    }
+}
