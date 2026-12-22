@@ -285,26 +285,3 @@ async function downloadResume() {
         alert('Unable to download the PDF.');
     }
 }
-
-// DevOps Incident Mastery — add a separate product page to the portfolio navigation.
-document.addEventListener('DOMContentLoaded', function () {
-  const navList = document.querySelector('#navmenu ul');
-  if (!navList || navList.querySelector('[data-devops-mastery-link]')) return;
-
-  const item = document.createElement('li');
-  item.innerHTML = '<a href="devops-incident-mastery.html" data-devops-mastery-link><i class="bi bi-journal-code navicon"></i> DevOps Incident Mastery</a>';
-  navList.appendChild(item);
-
-  const link = item.querySelector('a');
-  link.addEventListener('click', function () {
-    const header = document.querySelector('#header');
-    const toggle = document.querySelector('.header-toggle');
-    if (header && header.classList.contains('header-show')) {
-      header.classList.remove('header-show');
-      if (toggle) {
-        toggle.classList.remove('bi-x');
-        toggle.classList.add('bi-list');
-      }
-    }
-  });
-});
